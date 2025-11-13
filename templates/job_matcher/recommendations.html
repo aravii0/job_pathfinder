@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+
+    {% if message %}
+    <div class="alert alert-info my-3">{{ message }}</div>
+    {% endif %}
+
+    {% if job_matches %}
+        <h3>Job Recommendations for Your Skills</h3>
+        <p><strong>Your Skills:</strong> {{ skills|join:", " }}</p>
+
+        {% for match in job_matches %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4>{{ match.job.title }} at {{ match.job.company }}</h4>
+                <p><strong>Location:</strong> {{ match.job.location }}</p>
+                <p>{{ match.job.description|linebreaksbr }}</p>
+                <p><strong>Matched Skills:</strong>
+                    {% for skill in match.matching_skills %}
+                    <span class="badge bg-success">{{ skill }}</span>
+                    {% endfor %}
+                </p>
+                <a href="{{ match.job.apply_link }}" target="_blank" class="btn btn-primary">Apply Now</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        {% if not message %}
+        <p>No job recommendations available yet.</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

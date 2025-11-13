@@ -1,0 +1,8 @@
+app_id = 'd3f2a73c'      # Replace with your actual App ID
+app_key = '53af2b0b4775c33e1b0ed4f4051731b7'    # Replace with your actual API Key
+
+jobs_added = fetch_adzuna_jobs(app_id, app_key, skill_query='Python', location='India')
+print(f"Added {jobs_added} jobs from Adzuna API.")
+
+
+fetch_adzuna_jobs('d3f2a73c', '53af2b0b4775c33e1b0ed4f4051731b7', skill_query='Python', location='India')
